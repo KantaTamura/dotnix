@@ -114,6 +114,18 @@ in
 
   system.activationScripts.postActivation.text = ''
     install -d -o ${userName} "${homeDirectory}/Pictures/Screenshots"
+
+    # Free Cmd-Shift-3/4/5 for AeroSpace while preserving other system shortcuts.
+    /usr/bin/sudo -u ${userName} /usr/bin/defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add \
+      28 '<dict><key>enabled</key><false/></dict>' \
+      30 '<dict><key>enabled</key><false/></dict>' \
+      184 '<dict><key>enabled</key><false/></dict>'
+
+    # Reload the saved shortcuts in the logged-in user's WindowServer session.
+    if /bin/launchctl print "gui/$(id -u ${userName})" >/dev/null 2>&1; then
+      /bin/launchctl asuser "$(id -u ${userName})" /usr/bin/sudo -u ${userName} \
+        /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+    fi
   '';
 
   system.defaults = {

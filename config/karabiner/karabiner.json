@@ -5,6 +5,10 @@
       "selected": true,
       "simple_modifications": [
         {
+          "from": { "key_code": "f6" },
+          "to": [{ "key_code": "print_screen" }]
+        },
+        {
           "from": { "key_code": "left_command" },
           "to": [{ "key_code": "left_option" }]
         },
@@ -23,6 +27,67 @@
       ],
       "complex_modifications": {
         "rules": [
+          {
+            "description": "Hyprland screenshot shortcuts on Print Screen or F6",
+            "manipulators": [
+              {
+                "type": "basic",
+                "from": {
+                  "key_code": "print_screen",
+                  "modifiers": {"optional": ["caps_lock"]}
+                },
+                "to": [{ "shell_command": "/usr/sbin/screencapture -c" }]
+              },
+              {
+                "type": "basic",
+                "from": {
+                  "key_code": "print_screen",
+                  "modifiers": {"mandatory": ["command"], "optional": ["caps_lock"]}
+                },
+                "to": [{ "shell_command": "/usr/sbin/screencapture -icw" }]
+              },
+              {
+                "type": "basic",
+                "from": {
+                  "key_code": "print_screen",
+                  "modifiers": {"mandatory": ["command", "shift"], "optional": ["caps_lock"]}
+                },
+                "to": [{ "shell_command": "/usr/sbin/screencapture -ics" }]
+              },
+              {
+                "type": "basic",
+                "from": {
+                  "key_code": "print_screen",
+                  "modifiers": {"mandatory": ["option"], "optional": ["caps_lock"]}
+                },
+                "to": [{ "shell_command": "/usr/sbin/screencapture -p" }]
+              },
+              {
+                "type": "basic",
+                "from": {
+                  "key_code": "print_screen",
+                  "modifiers": {"mandatory": ["command", "option"], "optional": ["caps_lock"]}
+                },
+                "to": [{ "shell_command": "/usr/sbin/screencapture -ipw" }]
+              },
+              {
+                "type": "basic",
+                "from": {
+                  "key_code": "print_screen",
+                  "modifiers": {"mandatory": ["command", "shift", "option"], "optional": ["caps_lock"]}
+                },
+                "to": [{ "shell_command": "/usr/sbin/screencapture -ips" }]
+              },
+              {
+                "type": "basic",
+                "from": {
+                  "key_code": "print_screen",
+                  "modifiers": {"mandatory": ["shift"], "optional": ["caps_lock"]}
+                },
+                "to": [{ "shell_command": "/usr/bin/open -b com.apple.screenshot.launcher" }]
+              }
+            ]
+          },
           {
             "description": "Use Control-C and Control-V for copy and paste outside terminals",
             "manipulators": [
