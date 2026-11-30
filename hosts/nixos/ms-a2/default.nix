@@ -1,4 +1,9 @@
-{ self, hostName, pkgs, ... }:
+{
+  self,
+  hostName,
+  pkgs,
+  ...
+}:
 {
   imports = [
     (self + /hosts/nixos/${hostName}/hardware-configuration.nix)
