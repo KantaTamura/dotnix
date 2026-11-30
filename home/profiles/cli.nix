@@ -151,6 +151,10 @@ in
       fetch.prune = true;
       pull.rebase = true;
       merge.conflictstyle = "zdiff3";
+      url."https://github.com/".insteadOf = [
+        "git@github.com:"
+        "ssh://git@github.com/"
+      ];
       "credential \"https://github.com\"".helper = "!${pkgs.gh}/bin/gh auth git-credential";
       "credential \"https://gist.github.com\"".helper = "!${pkgs.gh}/bin/gh auth git-credential";
       credential.helper = "store";
