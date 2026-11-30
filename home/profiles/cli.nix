@@ -143,6 +143,7 @@ in
         email = "tkanta496@gmail.com";
       };
       color.ui = "auto";
+      commit.gpgSign = false;
       init.defaultBranch = "main";
       core = {
         editor = "nvim";
