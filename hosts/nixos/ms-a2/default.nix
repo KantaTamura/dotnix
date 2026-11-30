@@ -1,6 +1,7 @@
 {
   self,
   hostName,
+  lib,
   pkgs,
   ...
 }:
@@ -12,6 +13,24 @@
 
   networking.hostName = hostName;
   networking.enableIPv6 = true;
+
+  nixpkgs.config.allowUnfreePredicate = pkg: lib.getName pkg == "obsidian-headless";
+  environment.systemPackages = [ pkgs.obsidian-headless ];
+
+  systemd.services.obsidian-sync = {
+    description = "Obsidian Sync for the notes vault";
+    wantedBy = [ "multi-user.target" ];
+    wants = [ "network-online.target" ];
+    after = [ "network-online.target" ];
+    unitConfig.ConditionPathIsDirectory = "/home/kanta/notes";
+    serviceConfig = {
+      User = "kanta";
+      WorkingDirectory = "/home/kanta/notes";
+      ExecStart = "${pkgs.obsidian-headless}/bin/ob sync --continuous";
+      Restart = "on-failure";
+      RestartSec = "30s";
+    };
+  };
 
   home-manager.users.kanta.systemd.user.services.paseo = {
     Unit.Description = "Paseo Daemon";
