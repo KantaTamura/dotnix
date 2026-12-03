@@ -7,6 +7,14 @@
 {
   networking.hostName = hostName;
 
-  nixpkgs.config.allowUnfreePredicate = pkg: lib.getName pkg == "antigravity-cli";
-  environment.systemPackages = [ pkgs.antigravity-cli ];
+  nixpkgs.config.allowUnfreePredicate =
+    pkg:
+    builtins.elem (lib.getName pkg) [
+      "antigravity-cli"
+      "claude-code"
+    ];
+  environment.systemPackages = [
+    pkgs.antigravity-cli
+    pkgs.claude-code
+  ];
 }

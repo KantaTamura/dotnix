@@ -18,10 +18,12 @@
     pkg:
     builtins.elem (lib.getName pkg) [
       "antigravity-cli"
+      "claude-code"
       "obsidian-headless"
     ];
   environment.systemPackages = [
     pkgs.antigravity-cli
+    pkgs.claude-code
     pkgs.obsidian-headless
   ];
 
