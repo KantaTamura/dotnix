@@ -14,8 +14,16 @@
   networking.hostName = hostName;
   networking.enableIPv6 = true;
 
-  nixpkgs.config.allowUnfreePredicate = pkg: lib.getName pkg == "obsidian-headless";
-  environment.systemPackages = [ pkgs.obsidian-headless ];
+  nixpkgs.config.allowUnfreePredicate =
+    pkg:
+    builtins.elem (lib.getName pkg) [
+      "antigravity-cli"
+      "obsidian-headless"
+    ];
+  environment.systemPackages = [
+    pkgs.antigravity-cli
+    pkgs.obsidian-headless
+  ];
 
   systemd.services.obsidian-sync = {
     description = "Obsidian Sync for the notes vault";
