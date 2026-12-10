@@ -47,9 +47,10 @@ hl.bind(mainMod .. " + PRINT", hl.dsp.exec_cmd("hyprshot -m window --clipboard-o
 hl.bind("PRINT", hl.dsp.exec_cmd("hyprshot -m output --clipboard-only"))
 hl.bind(mainMod .. " + SHIFT + PRINT", hl.dsp.exec_cmd("hyprshot -m region --clipboard-only"))
 
-hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("hyprcap rec region -c -w -n"))
-hl.bind(mainMod .. " + SHIFT + ALT + R", hl.dsp.exec_cmd("hyprcap rec window:active -c -w -n"))
-hl.bind(mainMod .. " + SHIFT + CTRL + R", hl.dsp.exec_cmd("hyprcap rec -c -w -n"))
+local recordOptions = " -c -w -n -- --audio-backend=pulse --audio=@DEFAULT_MONITOR@"
+hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("hyprcap rec region" .. recordOptions))
+hl.bind(mainMod .. " + SHIFT + ALT + R", hl.dsp.exec_cmd("hyprcap rec window:active" .. recordOptions))
+hl.bind(mainMod .. " + SHIFT + CTRL + R", hl.dsp.exec_cmd("hyprcap rec" .. recordOptions))
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
