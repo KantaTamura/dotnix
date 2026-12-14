@@ -1,5 +1,28 @@
 {
   "nodes": {
+    "codex": {
+      "inputs": {
+        "flake-utils": [
+          "flake-utils"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797113430,
+        "narHash": "sha256-4A4gYoQ28LCG5UmQxbjg780Qn0cQNBSVyQv/A4ndows=",
+        "owner": "sadjow",
+        "repo": "codex-cli-nix",
+        "rev": "2aadf8ecacf5d60864ecb51301eb860927db2158",
+        "type": "github"
+      },
+      "original": {
+        "owner": "sadjow",
+        "repo": "codex-cli-nix",
+        "type": "github"
+      }
+    },
     "flake-utils": {
       "inputs": {
         "systems": "systems"
@@ -76,6 +99,7 @@
     },
     "root": {
       "inputs": {
+        "codex": "codex",
         "flake-utils": "flake-utils",
         "home-manager": "home-manager",
         "nix-darwin": "nix-darwin",

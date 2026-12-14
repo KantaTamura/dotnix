@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   lib,
   pkgs,
   self,
@@ -76,7 +77,7 @@ in
     [
       awscli2
       btop
-      codex
+      inputs.codex.packages.${pkgs.stdenv.hostPlatform.system}.default
       curl
       fastfetch
       fd
