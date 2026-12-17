@@ -68,6 +68,10 @@ hl.env("HYPRCURSOR_SIZE", "24")
 -- Refer to https://wiki.hypr.land/Configuring/Basics/Variables/
 
 hl.config({
+	binds = {
+		hide_special_on_workspace_change = true,
+	},
+
 	general = {
 		gaps_in = 5,
 		gaps_out = 10,
