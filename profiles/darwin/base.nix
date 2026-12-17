@@ -74,6 +74,7 @@ in
       "1password"
       "aerospace"
       "alt-tab"
+      "chatgpt"
       "discord"
       "google-chrome"
       "karabiner-elements"
