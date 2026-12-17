@@ -45,23 +45,13 @@ in
     greedyCasks = true;
 
     taps = [
-      "FelixKratz/formulae"
       "koekeishiya/formulae"
-      "malpern/tap"
       "nikitabobko/tap"
     ];
 
     brews = [
       {
         name = "koekeishiya/formulae/skhd";
-        trusted = true;
-      }
-      {
-        name = "felixkratz/formulae/sketchybar";
-        trusted = true;
-      }
-      {
-        name = "malpern/tap/sketchybar-toggle";
         trusted = true;
       }
       {
@@ -102,15 +92,6 @@ in
     alt-tab = mkLoginApp "AltTab";
     raycast = mkLoginApp "Raycast";
     scroll-reverser = mkLoginApp "Scroll Reverser";
-    sketchybar-toggle.serviceConfig = {
-      ProgramArguments = [ "/opt/homebrew/bin/sketchybar-toggle" ];
-      RunAtLoad = true;
-      KeepAlive.SuccessfulExit = false;
-      ThrottleInterval = 5;
-      WorkingDirectory = "/tmp";
-      StandardOutPath = "/tmp/sketchybar-toggle.log";
-      StandardErrorPath = "/tmp/sketchybar-toggle.log";
-    };
   };
 
   system.activationScripts.postActivation.text = ''
@@ -154,8 +135,7 @@ in
       NSAutomaticPeriodSubstitutionEnabled = false;
       NSAutomaticQuoteSubstitutionEnabled = false;
       NSAutomaticSpellingCorrectionEnabled = false;
-      # Autohide the menu bar to maximize usable screen space.
-      _HIHideMenuBar = true;
+      _HIHideMenuBar = false;
       # Save dialogs are more usable when expanded by default.
       NSNavPanelExpandedStateForSaveMode = true;
       NSNavPanelExpandedStateForSaveMode2 = true;
