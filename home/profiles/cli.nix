@@ -5,8 +5,9 @@
   pkgs,
   self,
   ...
-}:
+}@args:
 let
+  isNixOS = pkgs.stdenv.hostPlatform.isLinux && args ? osConfig;
   configDir = self + /config;
   skillDir = self + /skills;
   recursiveConfigDirs = [
@@ -87,7 +88,6 @@ in
       ninja
       opencode
       osc
-      pkg-config
       ripgrep
       sheldon
       sqlite
@@ -96,6 +96,7 @@ in
       unzip
       wget
     ]
+    ++ lib.optional isNixOS pkgs.pkg-config
     ++ lib.optional config.dotnix.installWezterm pkgs.wezterm;
 
   programs.bat.enable = true;
