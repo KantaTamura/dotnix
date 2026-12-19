@@ -65,6 +65,18 @@
         pkgs = import nixpkgs {
           inherit system;
         };
+        updateSources = pkgs.runCommand "update-sources" { nativeBuildInputs = [ pkgs.go ]; } ''
+          export GOCACHE="$TMPDIR/go-cache"
+          go build -trimpath -o "$out" ${./lib/update-sources.go}
+        '';
+        updater = name: profile: {
+          type = "app";
+          program = pkgs.lib.getExe (pkgs.writeShellApplication {
+            inherit name;
+            runtimeInputs = with pkgs; [ curl gnutar gzip prefetch-npm-deps ];
+            text = "exec ${updateSources} ${profile}";
+          });
+        };
         mkHomeTestVm = import ./lib/mkHomeTestVm.nix {
           inherit
             inputs
@@ -75,6 +87,8 @@
         };
       in
       {
+        apps.update-paseo-plugins = updater "update-paseo-plugins" "paseo";
+        apps.update-skills = updater "update-skills" "ai";
         formatter = pkgs.nixfmt-tree;
       }
       // pkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {

@@ -265,7 +265,14 @@ Nix inputs, run the update from a local clone:
 
 ```bash
 nix flake update
+nix run .#update-paseo-plugins
+nix run .#update-skills
 ```
+
+The two apps refresh their respective `sources.nix` files from the default
+GitHub branches, latest Gist revision and npm `latest` tags. They recompute
+archive and npm dependency hashes as needed. Local plugins stay unchanged.
+Run from the repository root and review `git diff` before switching.
 
 To update only one input, name it explicitly:
 
