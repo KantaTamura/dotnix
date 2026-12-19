@@ -65,7 +65,7 @@ The `kanta` Home Manager profile installs and configures the user environment th
 - `git`, `neovim`, `lazygit`, `zsh`
 - `starship`, `zoxide`, `eza`, `bat`, `fd`, `fzf`, `fastfetch`
 - `direnv`, `nix-direnv`
-- development tools such as `clang`, `cmake`, `ninja`, `pkg-config`, `openssl`, `go`, `rustup`, `uv`, `luarocks`, `tree-sitter`, `nixd`
+- development tools such as `clang`, `cmake`, `ninja`, `pkg-config` (NixOS only), `openssl`, `go`, `rustup`, `uv`, `luarocks`, `tree-sitter`, `nixd`
 
 The following still need to be handled outside Home Manager:
 
@@ -78,6 +78,8 @@ The following still need to be handled outside Home Manager:
 ```bash
 rustup default stable
 ```
+
+The `arch` profile disables global development tools with `dotnix.installDevTools = false` and keeps `direnv` and `nix-direnv`. Use each repository’s flake with `nix develop` or `use flake` in `.envrc`. Run `paru` outside dev shells so AUR builds use the system toolchain.
 
 ### AI clients
 

@@ -1,21 +1,33 @@
-{ pkgs, ... }:
+{ config, lib, pkgs, ... }@args:
+let
+  isNixOS = pkgs.stdenv.hostPlatform.isLinux && args ? osConfig;
+in
 {
-  home.packages = with pkgs; [
+  options.dotnix.installDevTools = lib.mkOption {
+    type = lib.types.bool;
+    default = true;
+    description = "Install development tools in the user profile.";
+  };
+
+  config.home.packages = lib.mkIf config.dotnix.installDevTools (with pkgs; [
     clang
     clang-tools
     cmake
     docker-compose
+    gnumake
     go
     lua-language-server
     luarocks
+    ninja
     nixd
     nodejs
     openssl
     rustup
+    tree-sitter
     uv
-  ];
+  ] ++ lib.optional isNixOS pkg-config);
 
-  programs.direnv = {
+  config.programs.direnv = {
     enable = true;
     silent = true;
     nix-direnv.enable = true;

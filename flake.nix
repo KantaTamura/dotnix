@@ -114,7 +114,10 @@
           extraModules = [
             ./home/users/kanta
             ./home/profiles/linux-desktop.nix
-            { dotnix.installWezterm = false; }
+            {
+              dotnix.installWezterm = false;
+              dotnix.installDevTools = false;
+            }
           ];
         };
 

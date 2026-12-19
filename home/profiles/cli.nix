@@ -5,9 +5,8 @@
   pkgs,
   self,
   ...
-}@args:
+}:
 let
-  isNixOS = pkgs.stdenv.hostPlatform.isLinux && args ? osConfig;
   configDir = self + /config;
   recursiveConfigDirs = [
     "bat"
@@ -78,19 +77,15 @@ in
       fd
       gettext
       gh
-      gnumake
-      ninja
       opencode
       osc
       ripgrep
       sheldon
       sqlite
       starship
-      tree-sitter
       unzip
       wget
     ]
-    ++ lib.optional isNixOS pkgs.pkg-config
     ++ lib.optional config.dotnix.installWezterm pkgs.wezterm;
 
   programs.bat.enable = true;
