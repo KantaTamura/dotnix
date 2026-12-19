@@ -105,8 +105,19 @@ any conflicting manual installs outside the skill roots. Check
 `~/.codex/skills` and `~/.config/opencode/skills` for duplicates. OpenCode
 also reads the first two roots. Check for a manually installed
 `~/.local/share/gh/extensions/gh-stack/gh-stack` before enabling the extension.
-Paseo manages its own skills. The retired `commit-rule` and private
-`commit-changes` are outside the selection. Manual copies remain untouched.
+Paseo manages its own skills. The retired `commit-rule` remains excluded.
+
+The common profile includes all seven skills from the pinned revision of
+`spacecubics/sc-skills`. Only `commit-changes` has local overrides.
+Nix requires Git HTTPS access to the private repository on first evaluation.
+Nix stores the checkout in the local Nix store, readable by local users.
+Keep it out of public caches. Back up `~/.codex/skills/commit-changes` outside the skill
+roots before switching to avoid loading the old rules alongside the new ones.
+The local DCO section treats an explicit commit request as permission to
+sign off those commits with your Git identity. Explicit commit and push requests
+also cover identifiers required by the change at the intended destination
+without a separate disclosure prompt. Review both overrides when updating
+the pinned revision.
 
 Declare skill paths in `home/profiles/ai/skills.nix`. Local skills can use
 `../../../skills/<name>`. Pin public repositories in `sources.nix` using a

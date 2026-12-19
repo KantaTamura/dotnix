@@ -3,6 +3,10 @@
     url = "https://gist.githubusercontent.com/k16shikano/fd287c3133457c4fd8f5601d34aa817d/raw/8f2d57610a73efc97d743c9b0b0ecb1002e09fa4/SKILL.md";
     hash = "sha256-rTUODm9WMP2U2KuYpq7hlAU7AJb9yUTCPicdbfoJ7mg=";
   };
+  sc-skills = {
+    url = "https://github.com/spacecubics/sc-skills.git";
+    rev = "49278f8984c40470f784731917f34fe0715cb275";
+  };
   slidev = {
     repo = "slidevjs/slidev";
     rev = "5bbb54da59e6729da04a6e79632f45840879ee9b";
