@@ -1,0 +1,42 @@
+{
+  anthropics = {
+    repo = "anthropics/skills";
+    rev = "c82f95bc9d46711013adb11f692bcd915f559ce0";
+    hash = "sha256-nRGOpLtU+chTbXIm5j9nKTLWFhGz4I16NF3f0GAZibU=";
+  };
+  cloudflare = {
+    repo = "cloudflare/skills";
+    rev = "632f781b4a1f889050af7dbf70e83375135ba1ad";
+    hash = "sha256-++FkCxzb9u3upAcR3PGt2Ial12xvjAn5JQ7yDwUA7ho=";
+  };
+  github = {
+    repo = "github/gh-stack";
+    rev = "80b6d6e910cc1b7eaa26b961d7721ade21084fed";
+    hash = "sha256-bctwLafwZ2MhfyfmriEZhcfO9VkMuDDH/dK7yx5GFGY=";
+  };
+  hashicorp = {
+    repo = "hashicorp/agent-skills";
+    rev = "5e30fa5c867ba6777c37e4206babfd08049c396f";
+    hash = "sha256-xypoVCxhxgQdoUcy7HyD27r80JZsMqJOfrKhDizT+/k=";
+  };
+  obra = {
+    repo = "obra/superpowers";
+    rev = "522986dabe61efd8bee711a6ffe30df679cf6195";
+    hash = "sha256-uAzQlxQtuWLyT1XQqm/NOSzkT5TXpQgWLH+tUWMiXSM=";
+  };
+  openai = {
+    repo = "openai/skills";
+    rev = "49f948faa9258a0c61caceaf225e179651397431";
+    hash = "sha256-t4oGnFg0YpxJaQiFpgTiwYhaFoZK6wPDiqvHoG0bXiU=";
+  };
+  trailofbits = {
+    repo = "trailofbits/skills";
+    rev = "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5";
+    hash = "sha256-ew/kU7S/xbXe/7GNb1caiPRzaKhKahKYVgowDgnuzZI=";
+  };
+  vercel-labs = {
+    repo = "vercel-labs/agent-skills";
+    rev = "18e8440f8e9eebe072fe1617bf19af957e942a97";
+    hash = "sha256-Rb5i3wzD1HGmRdugEaF2CumdKrvGhL836EwHmWmFawQ=";
+  };
+}
