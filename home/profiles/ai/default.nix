@@ -5,6 +5,9 @@
     skills = [
       "japanese-tech-writing"
       "frontend-design"
+      "canvas-design"
+      "theme-factory"
+      "slidev"
       "web-design-guidelines"
       "gh-stack"
       "systematic-debugging"

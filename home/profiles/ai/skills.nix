@@ -25,7 +25,12 @@ in
   gh-address-comments = "${repos.openai}/skills/.curated/gh-address-comments";
   gh-fix-ci = "${repos.openai}/skills/.curated/gh-fix-ci";
 }
-// group repos.anthropics [ "frontend-design" ]
+// group repos.anthropics [
+  "frontend-design"
+  "canvas-design"
+  "theme-factory"
+]
+// group repos.slidev [ "slidev" ]
 // group repos.vercel-labs [ "web-design-guidelines" ]
 // group repos.github [ "gh-stack" ]
 // group repos.obra [
