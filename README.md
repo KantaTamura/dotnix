@@ -216,17 +216,45 @@ Activation does not restart the daemon. After switching, run `paseo reload --jso
 and check `paseo plugin ls` for a running `worktree-placement` on Paseo 0.22.0
 or newer.
 
-To add a plugin, declare its manifest ID in `home/profiles/paseo/plugins.nix`
-and set `enable = true;` and `source = ./plugins/<id>;`. For an external
-plugin, use a reviewed `pkgs.fetchFromGitHub` source with a fixed commit and
-hash containing a ready-to-load plugin. Set `enable = false;` and activate
-before removing an entry because omitted keys persist.
+#### Plugin catalog
 
-Optional plugins to review before installing include
-[Review Inbox](https://paseo.sh/plugins/summerriversound/review-inbox)
-for GitHub review requests, PRs and issues, and
-[Follow-up](https://paseo.sh/plugins/tomgrin10/follow-up)
-for pending actions across agents.
+All ten entries are enabled in `home/profiles/paseo/plugins.nix`. The option
+name normally matches the manifest ID. Side Chat uses `paseo-sidechat` in
+Paseo. The local Worktree Placement plugin uses a directory source.
+
+| Option | Plugin | Purpose |
+| --- | --- | --- |
+| `worktree-placement` | Worktree Placement | Keep checkouts under `worktree.local` |
+| `better-paseo` | Better Paseo | Tasks board and chat rendering |
+| `tree-sidebar` | Tree Sidebar | Group agents under their parents |
+| `genui` | Generative UI | Interactive responses |
+| `sidechat` | Side Chat | Ask side questions and fork sessions |
+| `progress` | Progress | Show steps reported by agents |
+| `slash-commands` | Slash Commands | Reuse Markdown prompts |
+| `follow-up` | Follow-up | Collect decisions and follow-up work across hosts |
+| `review-inbox` | Review Inbox | Track GitHub reviews and assigned work |
+| `better-paseo-antigravity` | Better Paseo Antigravity | Antigravity provider and usage reporting |
+
+Use Node.js 22.18+ on the daemon host. Make `agy` available for Antigravity.
+Follow-up supports authenticated `gh` or `glab` for PRs or merge requests.
+Send to Paseo is optional and is not installed here. Review Inbox uses
+`gh` and can send PR content to Claude via `claude` for summaries even with
+automatic reviews off (the default). Check account access before activation.
+
+To disable one plugin, set its `enable` to `false`, activate and reload.
+Keep that entry until the change has reached every host. Omitting a key
+preserves its previous value. To add a local plugin, set its `source` to
+the directory containing `paseo-plugin.json`.
+
+For external plugins, edit `home/profiles/paseo/sources.nix`. Pin the full
+Git commit or npm version in the archive URL. Use `nix store prefetch-file
+--json URL` to obtain the archive hash. Verify the manifest ID, any plugin
+subdirectory and build steps. For npm installs, refresh `npmDepsHash` with
+`prefetch-npm-deps package-lock.json` from the extracted plugin. Nix builds
+the plugin before activation. Activation copies each build once to
+`~/.paseo/dotnix-plugins/` so the plugin loader avoids scanning the Nix
+store. Previous builds remain available for rollback. Test updates with an isolated daemon before
+switching. The global plugin setting also affects unmanaged entries.
 
 ## Update Packages
 
