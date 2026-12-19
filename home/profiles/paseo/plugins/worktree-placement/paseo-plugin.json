@@ -1,1 +1,1 @@
-{ "id": "worktree-placement", "requirements": { "paseo": ">=0.22.0" } }
+{ "id": "worktree-placement", "requirements": { "paseo": ">=0.21.5" } }

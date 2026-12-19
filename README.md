@@ -215,7 +215,7 @@ Activation recursively merges `dotnix.paseo.settings` into
 Keep secrets out of Nix settings. Review existing plugins before switching
 because the global switch enables trusted code with your account permissions.
 Activation does not restart the daemon. After switching, run `paseo reload --json`
-and check `paseo plugin ls` for a running `worktree-placement` on Paseo 0.22.0
+and check `paseo plugin ls` for a running `worktree-placement` on Paseo 0.21.5
 or newer.
 
 #### Plugin catalog
