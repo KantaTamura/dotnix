@@ -41,7 +41,7 @@ in
       # Preserve apps installed outside this configuration, including App Store apps.
       cleanup = "none";
     };
-    # Include casks with their own update mechanism, such as Raycast.
+    # Include casks with their own update mechanism.
     greedyCasks = true;
 
     taps = [
@@ -73,12 +73,12 @@ in
       "microsoft-word"
       "obsidian"
       "paseo"
-      "raycast"
       "scroll-reverser"
       "slack"
       "steam"
       "tailscale-app"
       "thunderbird"
+      "tinycast"
     ];
 
     masApps = {
@@ -90,8 +90,8 @@ in
     "1password" = mkLoginApp "1Password";
     aerospace = mkLoginApp "AeroSpace";
     alt-tab = mkLoginApp "AltTab";
-    raycast = mkLoginApp "Raycast";
     scroll-reverser = mkLoginApp "Scroll Reverser";
+    tinycast = mkLoginApp "Tinycast";
   };
 
   system.activationScripts.postActivation.text = ''
