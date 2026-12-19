@@ -76,6 +76,7 @@
               inherit name;
               runtimeInputs = with pkgs; [
                 curl
+                gh
                 gnutar
                 gzip
                 prefetch-npm-deps

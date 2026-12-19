@@ -273,6 +273,8 @@ The two apps refresh their respective `sources.nix` files from the default
 GitHub branches, latest Gist revision and npm `latest` tags. They recompute
 archive and npm dependency hashes as needed. Local plugins stay unchanged.
 Run from the repository root and review `git diff` before switching.
+Both apps use your GitHub CLI login when available. Run
+`gh auth login --hostname github.com` if anonymous requests hit the rate limit.
 
 To update only one input, name it explicitly:
 

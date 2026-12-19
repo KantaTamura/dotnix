@@ -63,7 +63,7 @@ func latest(pin Pin) (Pin, error) {
 	base, _, gist := strings.Cut(pin.URL, "/raw/")
 	var rev string
 	if gist {
-		meta, err := decode[struct{ History []struct{ Version string } }]("curl", "-fsSL", "--retry", "3", "https://api.github.com/gists/"+filepath.Base(base))
+		meta, err := githubAPI[struct{ History []struct{ Version string } }]("gists/" + filepath.Base(base))
 		if err != nil {
 			return pin, err
 		}
@@ -78,7 +78,7 @@ func latest(pin Pin) (Pin, error) {
 			}
 			repo = strings.TrimPrefix(prefix, github)
 		}
-		meta, err := decode[struct{ SHA string }]("curl", "-fsSL", "--retry", "3", "https://api.github.com/repos/"+repo+"/commits/HEAD")
+		meta, err := githubAPI[struct{ SHA string }]("repos/" + repo + "/commits/HEAD")
 		if err != nil {
 			return pin, err
 		}
@@ -223,4 +223,18 @@ func main() {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
+}
+
+// Keep credentials inside gh. Public sources also work without a login.
+var authenticated = exec.Command("gh", "auth", "token", "--hostname", "github.com").Run() == nil
+
+func githubAPI[T any](endpoint string) (T, error) {
+	if authenticated {
+		return decode[T]("gh", "api", "--hostname", "github.com", endpoint)
+	}
+	result, err := decode[T]("curl", "-fsSL", "--retry", "3", "https://api.github.com/"+endpoint)
+	if err != nil {
+		return result, fmt.Errorf("anonymous GitHub request failed (use gh auth login --hostname github.com for higher limits): %w", err)
+	}
+	return result, nil
 }
