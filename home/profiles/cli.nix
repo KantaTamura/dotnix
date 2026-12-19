@@ -9,7 +9,6 @@
 let
   isNixOS = pkgs.stdenv.hostPlatform.isLinux && args ? osConfig;
   configDir = self + /config;
-  skillDir = self + /skills;
   recursiveConfigDirs = [
     "bat"
     "btop"
@@ -62,11 +61,6 @@ in
     run ${pkgs.findutils}/bin/find ${lib.escapeShellArg "${config.xdg.configHome}/zsh"} \
       -type f -name '*.zwc' -delete
   '';
-
-  home.file.".agents/skills/commit-rule" = {
-    source = skillDir + "/commit-rule";
-    recursive = true;
-  };
 
   home.sessionVariables = {
     EDITOR = "nvim";
@@ -127,6 +121,7 @@ in
       "compile_commands.json"
       ".codex"
       ".agents"
+      ".serena/"
       "AGENTS.md"
     ];
     includes = [

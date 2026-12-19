@@ -79,6 +79,72 @@ The following still need to be handled outside Home Manager:
 rustup default stable
 ```
 
+### AI clients
+
+Home Manager configures Codex, Claude Code, Antigravity CLI and OpenCode.
+Edit `home/profiles/ai/default.nix` to select the 22 shared skills and nine
+MCP servers. Each client gets its own selections in addition to the common
+lists. For example, add this alongside `dotnix.ai.common` to enable Terraform
+only in Codex.
+
+```nix
+dotnix.ai.codex.mcp = [ "terraform" ];
+```
+
+The client keys are `codex`, `claude`, `antigravity` and `opencode`. Firecrawl,
+Terraform and Sequential Thinking are available in the catalog but disabled by
+default. The host and CLI profiles still supply the executables.
+
+#### Skills
+
+Home Manager links individual directories. Before the first switch, back up
+any conflicting manual installs outside the skill roots. Check
+`~/.agents/skills`, `~/.claude/skills`, `~/.gemini/config/skills`,
+`~/.codex/skills` and `~/.config/opencode/skills` for duplicates. OpenCode
+also reads the first two roots. Check for a manually installed
+`~/.local/share/gh/extensions/gh-stack/gh-stack` before enabling the extension.
+Paseo manages its own skills. The retired `commit-rule` and private
+`commit-changes` are outside the selection. Manual copies remain untouched.
+
+Declare skill paths in `home/profiles/ai/skills.nix`. Local skills can use
+`../../../skills/<name>`. Pin public repositories in `sources.nix` using a
+full revision and the hash from
+`nix store prefetch-file --unpack --json https://codeload.github.com/OWNER/REPO/tar.gz/REV`.
+Update the Gist URL and file hash together.
+
+#### MCP
+
+Home Manager distributes shared definitions via `programs.mcp.servers`.
+The local GitHub MCP server uses the active GitHub CLI account. Run
+`gh auth login --hostname github.com` once per host if needed. At startup
+the wrapper obtains the token with `gh auth token` and passes it to the
+server with the same permissions as the CLI. Restart the server after
+switching accounts. No token is stored in Nix or exported by the shell.
+
+When migrating from the previous remote GitHub configuration, run
+`agy mcp remove github` before switching to clear the old URL and headers
+from Antigravity's writable configuration. Codex clears the HTTP fields
+when switching to stdio.
+
+Sign in to Notion using OAuth. Serena and Chrome DevTools fetch versioned packages
+through uvx and npx at first use. Chrome DevTools needs Chrome installed.
+
+Back up writable configuration before the first switch. Close clients before
+switching and start a fresh shell afterward.
+
+- Codex and Antigravity merge declarations into writable files. Declared
+  fields win on conflicts. Rewriting can discard comments and formatting.
+  Removing a declaration stops future merges for that entry but leaves the
+  saved server in place. After switching, run `codex mcp remove NAME` or
+  `agy mcp remove NAME` for each retired server as needed.
+- Claude Code loads the Home Manager personal plugin under
+  `~/.claude/skills/claude-code-home-manager`. OpenCode reads a separate
+  `home-manager.json` via `OPENCODE_CONFIG`. These generated layers follow
+  the current selection. Check for duplicate manual registrations separately.
+
+Verify registrations with `codex mcp list`, `claude mcp list`, `agy mcp list`
+and `opencode mcp list`.
+
 ### nix-darwin
 
 This repository now exposes a Darwin host named `macbook` for Apple Silicon Macs.
