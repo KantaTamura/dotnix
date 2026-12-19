@@ -71,11 +71,18 @@
         '';
         updater = name: profile: {
           type = "app";
-          program = pkgs.lib.getExe (pkgs.writeShellApplication {
-            inherit name;
-            runtimeInputs = with pkgs; [ curl gnutar gzip prefetch-npm-deps ];
-            text = "exec ${updateSources} ${profile}";
-          });
+          program = pkgs.lib.getExe (
+            pkgs.writeShellApplication {
+              inherit name;
+              runtimeInputs = with pkgs; [
+                curl
+                gnutar
+                gzip
+                prefetch-npm-deps
+              ];
+              text = "exec ${updateSources} ${profile}";
+            }
+          );
         };
         mkHomeTestVm = import ./lib/mkHomeTestVm.nix {
           inherit
