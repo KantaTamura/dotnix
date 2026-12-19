@@ -200,6 +200,34 @@ The Darwin profile includes a few opinionated defaults in [`profiles/darwin/base
 - tap-to-click and three-finger drag
 - screenshot output under `~/Pictures/Screenshots`
 
+### Paseo
+
+The shared Home Manager profile in `home/profiles/paseo` enables plugins and
+places new worktrees in `<checkout>/worktree.local/<slug>`. The global Git
+ignore covers `*.local`. Creating from a checkout directly under
+`worktree.local` reuses its parent. Existing worktrees stay where they are.
+Paseo rejects an occupied destination and removes managed worktrees on archive.
+
+Activation recursively merges `dotnix.paseo.settings` into
+`~/.paseo/config.json`. Arrays are replaced. Other keys remain editable.
+Keep secrets out of Nix settings. Review existing plugins before switching
+because the global switch enables trusted code with your account permissions.
+Activation does not restart the daemon. After switching, run `paseo reload --json`
+and check `paseo plugin ls` for a running `worktree-placement` on Paseo 0.22.0
+or newer.
+
+To add a plugin, declare its manifest ID in `home/profiles/paseo/plugins.nix`
+and set `enable = true;` and `source = ./plugins/<id>;`. For an external
+plugin, use a reviewed `pkgs.fetchFromGitHub` source with a fixed commit and
+hash containing a ready-to-load plugin. Set `enable = false;` and activate
+before removing an entry because omitted keys persist.
+
+Optional plugins to review before installing include
+[Review Inbox](https://paseo.sh/plugins/summerriversound/review-inbox)
+for GitHub review requests, PRs and issues, and
+[Follow-up](https://paseo.sh/plugins/tomgrin10/follow-up)
+for pending actions across agents.
+
 ## Update Packages
 
 Package versions are pinned by [`flake.lock`](/flake.lock). To update the pinned
